@@ -1484,6 +1484,8 @@
     <string name="old_app_notice_body">舊應用程式中的設定、資料庫、收聽紀錄和登入資訊不會自動搬移。在舊應用程式中開啟「設定」>「你的資料」，點選「匯出資料」。接著在這裡點選「匯入資料」並選擇該檔案。你需要重新登入。</string>
     <string name="old_app_notice_take_me_there">帶我前往</string>
     <string name="old_app_notice_got_it">知道了</string>
+    <string name="upcoming_update_notice_title">下週將推出大型更新</string>
+    <string name="upcoming_update_notice_body">本次更新僅包含錯誤修正。下週 Dial 將推出包含新功能的大型更新。感謝你使用 Dial。</string>
     <string name="episode_info">資訊</string>
     <string name="episode_play_video">播放影片</string>
     <string name="search_podcasts_hint">搜尋 Podcast</string>

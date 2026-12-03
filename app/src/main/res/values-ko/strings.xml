@@ -1270,6 +1270,8 @@
     <string name="old_app_notice_body">이전 앱의 설정, 보관함, 감상 기록, 로그인은 자동으로 옮겨지지 않아요. 이전 앱에서 설정 > 내 데이터를 열고 데이터 내보내기를 탭하세요. 그런 다음 여기서 데이터 가져오기를 탭하고 그 파일을 선택하세요. 다시 로그인해야 해요.</string>
     <string name="old_app_notice_take_me_there">바로 가기</string>
     <string name="old_app_notice_got_it">확인</string>
+    <string name="upcoming_update_notice_title">다음 주에 대규모 업데이트가 있습니다</string>
+    <string name="upcoming_update_notice_body">이번 업데이트는 버그 수정만 포함합니다. 다음 주에 새로운 기능이 담긴 대규모 업데이트가 Dial에 제공됩니다. Dial을 이용해 주셔서 감사합니다.</string>
     <string name="episode_info">정보</string>
     <string name="episode_play_video">동영상 재생</string>
     <string name="search_podcasts_hint">팟캐스트 검색</string>

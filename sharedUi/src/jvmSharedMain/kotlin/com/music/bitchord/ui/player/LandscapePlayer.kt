@@ -193,6 +193,11 @@ internal fun LandscapePlayerLayout(
      * with it: the blur the video dissolves into behind the lyrics.
      */
     videoLyricsBackdrop: (@Composable (Modifier) -> Unit)? = null,
+    /**
+     * The room kept at the top for the status bar, whether or not it is
+     * showing: the player keeps it while "Hide status bar" takes the bar away.
+     */
+    topInset: Dp? = null,
 ) {
     val chromeAlpha by animateFloatAsState(
         targetValue = if (chromeHidden || videoLyrics != null) 0f else 1f,
@@ -218,7 +223,17 @@ internal fun LandscapePlayerLayout(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = chromeAlpha }
-                .windowInsetsPadding(WindowInsets.safeDrawing),
+                .then(
+                    if (topInset != null) {
+                        Modifier
+                            .padding(top = topInset)
+                            .windowInsetsPadding(
+                                WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                            )
+                    } else {
+                        Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
+                    },
+                ),
             contentAlignment = Alignment.TopCenter,
         ) {
             val compact = maxHeight < LANDSCAPE_COMPACT_HEIGHT

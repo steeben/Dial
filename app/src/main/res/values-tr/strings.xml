@@ -1462,6 +1462,8 @@
     <string name="old_app_notice_body">Eski uygulamadaki ayarlar, kitaplık, dinleme geçmişi ve oturumlar kendiliğinden taşınmaz. Eski uygulamada Ayarlar\'ı, ardından Verileriniz bölümünü aç ve Verileri dışa aktar\'a dokun. Sonra burada Verileri içe aktar\'a dokunup o dosyayı seç. Yeniden oturum açman gerekecek.</string>
     <string name="old_app_notice_take_me_there">Beni Oraya Götür</string>
     <string name="old_app_notice_got_it">Anladım</string>
+    <string name="upcoming_update_notice_title">Gelecek hafta büyük bir güncelleme geliyor</string>
+    <string name="upcoming_update_notice_body">Bu güncelleme yalnızca hata düzeltmeleri içerir. Gelecek hafta Dial, yeni özelliklerle büyük bir güncelleme alacak. Dial\'ı kullandığınız için teşekkürler.</string>
     <string name="episode_info">Bilgi</string>
     <string name="episode_play_video">Videoyu oynat</string>
     <string name="search_podcasts_hint">Podcast ara</string>

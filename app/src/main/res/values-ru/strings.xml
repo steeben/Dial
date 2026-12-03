@@ -1537,6 +1537,8 @@
     <string name="old_app_notice_body">Настройки, медиатека, история прослушивания и входы из старого приложения сами не перенесутся. В старом приложении откройте Настройки, затем Ваши данные, и нажмите Экспорт данных. Потом нажмите здесь Импорт данных и выберите этот файл. Войти в аккаунты нужно будет заново.</string>
     <string name="old_app_notice_take_me_there">Перейти туда</string>
     <string name="old_app_notice_got_it">Понятно</string>
+    <string name="upcoming_update_notice_title">На следующей неделе выйдет большое обновление</string>
+    <string name="upcoming_update_notice_body">В этом обновлении только исправления ошибок. На следующей неделе Dial получит большое обновление с новыми функциями. Спасибо, что пользуетесь Dial.</string>
     <string name="episode_info">Сведения</string>
     <string name="episode_play_video">Воспроизводить видео</string>
     <string name="search_podcasts_hint">Поиск подкастов</string>

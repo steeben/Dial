@@ -1505,6 +1505,8 @@
     <string name="old_app_notice_body">पुराने ऐप की सेटिंग्स, लाइब्रेरी, सुनने का इतिहास और साइन-इन अपने आप नहीं आते। पुराने ऐप में सेटिंग्स, फिर आपका डेटा खोलें और डेटा एक्सपोर्ट करें पर टैप करें। फिर यहाँ डेटा इंपोर्ट करें पर टैप करके वह फ़ाइल चुनें। आपको फिर से साइन इन करना होगा।</string>
     <string name="old_app_notice_take_me_there">वहाँ ले चलें</string>
     <string name="old_app_notice_got_it">समझ गया</string>
+    <string name="upcoming_update_notice_title">अगले हफ़्ते एक बड़ा अपडेट आ रहा है</string>
+    <string name="upcoming_update_notice_body">इस अपडेट में केवल बग फ़िक्स हैं। अगले हफ़्ते Dial को नई सुविधाओं के साथ एक बड़ा अपडेट मिलेगा। Dial इस्तेमाल करने के लिए धन्यवाद।</string>
     <string name="episode_info">जानकारी</string>
     <string name="episode_play_video">वीडियो चलाएँ</string>
     <string name="search_podcasts_hint">पॉडकास्ट खोजें</string>

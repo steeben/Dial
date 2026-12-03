@@ -1419,6 +1419,8 @@
     <string name="old_app_notice_body">Cài đặt, thư viện, lịch sử nghe và đăng nhập từ ứng dụng cũ không tự chuyển sang. Trong ứng dụng cũ, mở Cài đặt, rồi Dữ liệu của bạn, và chạm Xuất dữ liệu. Sau đó chạm Nhập dữ liệu ở đây và chọn tệp đó. Bạn sẽ cần đăng nhập lại.</string>
     <string name="old_app_notice_take_me_there">Đưa tôi đến đó</string>
     <string name="old_app_notice_got_it">Đã hiểu</string>
+    <string name="upcoming_update_notice_title">Bản cập nhật lớn sẽ đến vào tuần sau</string>
+    <string name="upcoming_update_notice_body">Bản cập nhật này chỉ có các bản sửa lỗi. Tuần sau, Dial sẽ có một bản cập nhật lớn với các tính năng mới. Cảm ơn bạn đã dùng Dial.</string>
     <string name="episode_info">Thông tin</string>
     <string name="episode_play_video">Phát video</string>
     <string name="search_podcasts_hint">Tìm podcast</string>

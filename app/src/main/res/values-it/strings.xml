@@ -1444,6 +1444,8 @@
     <string name="old_app_notice_body">Impostazioni, libreria, cronologia d\'ascolto e accessi della vecchia app non vengono trasferiti da soli. Nella vecchia app apri Impostazioni, poi I tuoi dati, e tocca Esporta dati. Poi tocca Importa dati qui e scegli quel file. Dovrai accedere di nuovo.</string>
     <string name="old_app_notice_take_me_there">Portami lì</string>
     <string name="old_app_notice_got_it">Ho capito</string>
+    <string name="upcoming_update_notice_title">Un grande aggiornamento arriva la prossima settimana</string>
+    <string name="upcoming_update_notice_body">Questo aggiornamento contiene solo correzioni di bug. La prossima settimana Dial riceve un grande aggiornamento con nuove funzioni. Grazie per usare Dial.</string>
     <string name="episode_info">Info</string>
     <string name="episode_play_video">Riproduci video</string>
     <string name="search_podcasts_hint">Cerca podcast</string>

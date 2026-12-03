@@ -1482,6 +1482,8 @@
     <string name="old_app_notice_body">Pengaturan, pustaka, riwayat dengar, dan login dari aplikasi lama tidak ikut pindah sendiri. Di aplikasi lama, buka Pengaturan, lalu Data Anda, dan ketuk Ekspor data. Lalu ketuk Impor data di sini dan pilih file itu. Kamu perlu login lagi.</string>
     <string name="old_app_notice_take_me_there">Bawa ke Sana</string>
     <string name="old_app_notice_got_it">Mengerti</string>
+    <string name="upcoming_update_notice_title">Pembaruan besar hadir minggu depan</string>
+    <string name="upcoming_update_notice_body">Pembaruan ini hanya berisi perbaikan bug. Minggu depan, Dial mendapat pembaruan besar dengan fitur baru. Terima kasih telah menggunakan Dial.</string>
     <string name="episode_info">Info</string>
     <string name="episode_play_video">Putar video</string>
     <string name="search_podcasts_hint">Cari podcast</string>

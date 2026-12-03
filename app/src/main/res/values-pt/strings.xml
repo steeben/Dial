@@ -1510,6 +1510,8 @@
     <string name="old_app_notice_body">Suas configurações, biblioteca, histórico de audição e logins do app antigo não vêm sozinhos. No app antigo, abra Configurações, depois Seus dados, e toque em Exportar dados. Depois toque em Importar dados aqui e escolha esse arquivo. Você precisará entrar de novo.</string>
     <string name="old_app_notice_take_me_there">Levar até lá</string>
     <string name="old_app_notice_got_it">Entendi</string>
+    <string name="upcoming_update_notice_title">Uma grande atualização chega na próxima semana</string>
+    <string name="upcoming_update_notice_body">Esta atualização traz apenas correções de erros. Na próxima semana, o Dial recebe uma grande atualização com novos recursos. Obrigado por usar o Dial.</string>
     <string name="episode_info">Informações</string>
     <string name="episode_play_video">Reproduzir vídeo</string>
     <string name="search_podcasts_hint">Pesquisar podcasts</string>

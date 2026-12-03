@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.music.bitchord.ui.player.playerLayoutDirections
 import kotlinx.coroutines.launch
 
 /**
@@ -87,7 +89,10 @@ internal fun DesktopPlayerSheet(
                     },
                 ),
         ) {
-            content(windowWidth, windowHeight)
+            // Left to right whatever the system language (issue #184).
+            CompositionLocalProvider(*playerLayoutDirections()) {
+                content(windowWidth, windowHeight)
+            }
             // The handle the landscape player draws at its top edge, made to do
             // on a click what it promises for a drag.
             Box(

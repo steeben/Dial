@@ -1506,6 +1506,8 @@
     <string name="old_app_notice_body">Vos réglages, votre bibliothèque, votre historique d\'écoute et vos connexions ne sont pas transférés automatiquement. Dans l\'ancienne app, ouvrez Paramètres, puis Vos données, et touchez Exporter les données. Touchez ensuite Importer des données ici et choisissez ce fichier. Vous devrez vous reconnecter.</string>
     <string name="old_app_notice_take_me_there">M\'y emmener</string>
     <string name="old_app_notice_got_it">Compris</string>
+    <string name="upcoming_update_notice_title">Une grande mise à jour arrive la semaine prochaine</string>
+    <string name="upcoming_update_notice_body">Cette mise à jour ne contient que des corrections de bugs. La semaine prochaine, Dial reçoit une grande mise à jour avec de nouvelles fonctions. Merci d\'utiliser Dial.</string>
     <string name="episode_info">Infos</string>
     <string name="episode_play_video">Lire la vidéo</string>
     <string name="search_podcasts_hint">Rechercher des podcasts</string>

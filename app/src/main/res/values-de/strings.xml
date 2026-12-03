@@ -1505,6 +1505,8 @@
     <string name="old_app_notice_body">Einstellungen, Mediathek, Hörverlauf und Anmeldungen aus der alten App kommen nicht von selbst mit. Öffne in der alten App Einstellungen, dann Deine Daten, und tippe auf Daten exportieren. Tippe dann hier auf Daten importieren und wähle diese Datei. Danach musst du dich erneut anmelden.</string>
     <string name="old_app_notice_take_me_there">Dorthin</string>
     <string name="old_app_notice_got_it">Verstanden</string>
+    <string name="upcoming_update_notice_title">Nächste Woche kommt ein großes Update</string>
+    <string name="upcoming_update_notice_body">Dieses Update enthält nur Fehlerbehebungen. Nächste Woche bekommt Dial ein großes Update mit neuen Funktionen. Danke, dass du Dial nutzt.</string>
     <string name="episode_info">Info</string>
     <string name="episode_play_video">Video abspielen</string>
     <string name="search_podcasts_hint">Podcasts suchen</string>

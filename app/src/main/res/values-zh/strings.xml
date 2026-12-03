@@ -1482,6 +1482,8 @@
     <string name="old_app_notice_body">旧应用中的设置、资料库、收听记录和登录信息不会自动迁移。在旧应用中打开“设置”>“你的数据”，点按“导出数据”。然后在这里点按“导入数据”并选择该文件。你需要重新登录。</string>
     <string name="old_app_notice_take_me_there">带我去</string>
     <string name="old_app_notice_got_it">知道了</string>
+    <string name="upcoming_update_notice_title">下周将推出大型更新</string>
+    <string name="upcoming_update_notice_body">本次更新仅包含错误修复。下周 Dial 将推出包含新功能的大型更新。感谢你使用 Dial。</string>
     <string name="episode_info">信息</string>
     <string name="episode_play_video">播放视频</string>
     <string name="search_podcasts_hint">搜索播客</string>

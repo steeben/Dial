@@ -2946,7 +2946,7 @@ fun NowPlayingScreen(
                 },
             )
         }
-            playerOverlays()
+            InAppLayoutDirection(playerOverlays)
         }
         return@ProvidePlayerInk
     }
@@ -2968,6 +2968,23 @@ fun NowPlayingScreen(
         val versionAligning by PlayerSettings.versionAlignmentInProgress.collectAsStateWithLifecycle()
         val transitionWindow by PlayerSettings.smartTransitionWindow.collectAsStateWithLifecycle()
         val panelOpen = lyricsOpen || queueOpen
+        // "Hide status bar", as the portrait player does it: the bar goes once
+        // the player has landed, and comes back as it starts down. This
+        // layout never asked for it, so a tablet on its side kept its bar
+        // (issue #183).
+        val landscapeLanded by remember(dock) {
+            derivedStateOf { dock == null || dock.openFraction() >= 1f }
+        }
+        var landscapeBarAway by statusBarAwayState
+        LaunchedEffect(landscapeLanded, hidePlayerStatusBar, dock == null) {
+            if (landscapeLanded && hidePlayerStatusBar) {
+                delay(if (dock == null) 450L else 120L)
+                landscapeBarAway = true
+            } else {
+                landscapeBarAway = false
+            }
+        }
+        HideStatusBar(hidden = landscapeBarAway)
 
         // Where the sleeve is drawn this frame on its way to or from the mini
         // player's cover, or null when it can't be worked out.
@@ -3014,7 +3031,14 @@ fun NowPlayingScreen(
             }
         }
 
-        Box(modifier = modifier.fillMaxSize().then(dockHost)) {
+        Box(
+            modifier = modifier
+                .fillMaxSize()
+                .then(dockHost)
+                // With the bar hidden, a swipe down from the top edge is the
+                // system's, to show the bar, not a pull that closes the player.
+                .leaveTopEdgeToSystem(active = { statusBarAwayState.value }, edge = statusBarTop),
+        ) {
         // Everything but the drawers and popups below, recorded whole for their
         // glass to see the player through — see [PlayerGlass.menuSource].
         Box(Modifier.fillMaxSize().playerMenuSource()) {
@@ -3090,6 +3114,9 @@ fun NowPlayingScreen(
             }
             LandscapePlayerLayout(
                 showHandle = !hideSongStatus,
+                // The bar's room is kept while it is hidden, so nothing moves
+                // up into it as it goes: see statusBarTop.
+                topInset = statusBarTop,
                 videoLyrics = if (landscapeVideoLyrics) {
                     {
                         LandscapeVideoLyricsPane(
@@ -3410,7 +3437,7 @@ fun NowPlayingScreen(
                 LandscapeVideoFullscreenOverlay(onExit = { landscapeVideoFullscreenAsked = false })
             }
         }
-            playerOverlays()
+            InAppLayoutDirection(playerOverlays)
         }
         }
         return@ProvidePlayerInk
@@ -5726,7 +5753,7 @@ fun NowPlayingScreen(
         }
         }
         }
-        playerOverlays()
+        InAppLayoutDirection(playerOverlays)
     }
 }
 }

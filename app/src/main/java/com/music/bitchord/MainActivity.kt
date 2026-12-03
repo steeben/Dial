@@ -7045,6 +7045,8 @@ private fun BitChordApp(
                         com.music.bitchord.ui.player.LocalPlayerSleeveTone provides playerSleeveTone,
                         com.music.bitchord.ui.player.LocalPlayerLightTheme provides
                             (com.music.bitchord.ui.components.LocalAppThemeDark.current == false),
+                        // Left to right on every phone, Arabic and Hebrew too (issue #184).
+                        *com.music.bitchord.ui.player.playerLayoutDirections(),
                     ) {
                         nowPlaying(playerSong)
                     }
@@ -8127,6 +8129,9 @@ private fun BitChordApp(
             showSettings = true
             MenuNav.settingsSection = com.music.bitchord.ui.screens.SettingsCategory.YOUR_DATA
         }
+
+        // ---- Updated to 1.8.7: a larger update comes next week (once) ----
+        com.music.bitchord.ui.components.UpcomingUpdateNoticeHost(hazeState)
 
         // ---- First launch: the tour, over Home and then the Library ----
         com.music.bitchord.ui.components.OnboardingHost(hazeState) { library ->

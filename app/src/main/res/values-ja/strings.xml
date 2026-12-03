@@ -1483,6 +1483,8 @@
     <string name="old_app_notice_body">以前のアプリの設定、ライブラリ、再生履歴、ログイン情報は自動では移りません。以前のアプリで「設定」→「あなたのデータ」を開き、「データをエクスポート」をタップします。次にここで「データをインポート」をタップしてそのファイルを選びます。ログインはやり直しが必要です。</string>
     <string name="old_app_notice_take_me_there">そこへ移動</string>
     <string name="old_app_notice_got_it">OK</string>
+    <string name="upcoming_update_notice_title">来週、大型アップデートが届きます</string>
+    <string name="upcoming_update_notice_body">このアップデートはバグ修正のみです。来週、新機能を含む大型アップデートが Dial に届きます。Dial をご利用いただきありがとうございます。</string>
     <string name="episode_info">情報</string>
     <string name="episode_play_video">動画を再生</string>
     <string name="search_podcasts_hint">ポッドキャストを検索</string>

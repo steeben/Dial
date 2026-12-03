@@ -1510,6 +1510,8 @@
     <string name="old_app_notice_body">ההגדרות, הספרייה, היסטוריית ההאזנה וההתחברויות מהאפליקציה הישנה לא עוברים מעצמם. באפליקציה הישנה פתחו הגדרות, ואז הנתונים שלך, והקישו על ייצוא נתונים. אחר כך הקישו כאן על ייבוא נתונים ובחרו את הקובץ. תצטרכו להתחבר מחדש.</string>
     <string name="old_app_notice_take_me_there">קח אותי לשם</string>
     <string name="old_app_notice_got_it">הבנתי</string>
+    <string name="upcoming_update_notice_title">עדכון גדול יגיע בשבוע הבא</string>
+    <string name="upcoming_update_notice_body">העדכון הזה כולל רק תיקוני באגים. בשבוע הבא Dial יקבל עדכון גדול עם תכונות חדשות. תודה שאתם משתמשים ב-Dial.</string>
     <string name="episode_info">מידע</string>
     <string name="episode_play_video">הפעלת וידאו</string>
     <string name="search_podcasts_hint">חיפוש פודקאסטים</string>
