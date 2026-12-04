@@ -88,6 +88,8 @@
     <string name="mini_player_next_button_subtitle">Swiping the miniplayer sideways skips either way</string>
     <string name="crop_thumbnails">Crop thumbnails</string>
     <string name="artist_local_files_only">Show only local files</string>
+    <string name="mark_artist_as_ai">Mark as AI artist</string>
+    <string name="unmark_artist_as_ai">Remove AI artist mark</string>
     <string name="artist_show_all_files">Show everything, not just local files</string>
     <string name="generate_playlist_image">Let Dial Generate Playlist Image</string>
     <string name="generate_playlist_image_subtitle">Playlist pages get a moving collage of their most recently added songs. Turn it off for one playlist from its ⋯ menu</string>

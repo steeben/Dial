@@ -1,6 +1,9 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.data.aimusic.AiMusicFilter
+import com.music.bitchord.ui.components.AiBadgeAfterName
 import com.music.bitchord.ui.components.menuAnchor
+import com.music.bitchord.ui.components.rememberAiFlags
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.offset
@@ -5277,6 +5280,15 @@ fun NowPlayingScreen(
                                     // waits a beat before it joins in.
                                     startDelayMillis = if (titleOverflowing) MARQUEE_ARTIST_STAGGER_MS else 0L,
                                     onOpenArtist = onOpenArtist,
+                                    trailing = {
+                                        // The AI badge, after the artist, when one is marked or listed.
+                                        val aiFlags = rememberAiFlags()
+                                        AiBadgeAfterName(
+                                            show = remember(song, aiFlags) { AiMusicFilter.isFlagged(song) },
+                                            color = playerInk(alpha = 1f),
+                                            fontSize = 20.sp,
+                                        )
+                                    },
                                 )
                             }
                         }

@@ -27,6 +27,7 @@ import java.util.Base64
  *   - [aimusic-blocklist](https://github.com/mankidev/aimusic-blocklist) (MIT):
  *     channels a crawler scored as AI from their release pattern.
  * - Spotify, by artist id: [Spotify AI Blocker](https://github.com/CennoxX/spotify-ai-blocker) (MIT).
+ * - Spotify's own "AI Persona" label, asked per artist: see [SpotifyAiPersona].
  *
  * Each list comes down at most once a day and only while the setting is on. A
  * list that fails to come down keeps its last copy, so the filter goes on
@@ -114,12 +115,16 @@ object AiMusicLists {
             crawler.readOrNull()?.let { youtube += crawlerChannels(it) }
             val spotifyIds = spotify.readOrNull()?.let(::spotifyArtists).orEmpty()
             AiMusicFilter.setLists(youtube, spotifyIds)
+            SpotifyAiPersona.load(filesDir)
             Log.d(TAG, "lists in use: ${youtube.size} YouTube Music channels, ${spotifyIds.size} Spotify artists")
         }
     }
 
     /** Takes the lists out of use; the kept copies stay for the next time it is switched on. */
-    fun clear() = AiMusicFilter.setLists(emptySet(), emptySet())
+    fun clear() {
+        AiMusicFilter.setLists(emptySet(), emptySet())
+        SpotifyAiPersona.clear()
+    }
 
     private fun fetchFlow(): String? {
         val ref = get(FLOW_BASE + "manifest.json")?.let(::flowSnapshotRef) ?: return null

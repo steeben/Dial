@@ -66,6 +66,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
@@ -114,6 +116,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.graphics.SolidColor
@@ -2603,8 +2608,35 @@ private fun ArtistHeader(
                 }
             }
         }
+        // The AI badge after the name, when this artist is marked or listed as AI: a glyph inside
+        // the same text, so the name still docks and measures as one line of text.
+        val aiFlags = com.music.bitchord.ui.components.rememberAiFlags()
+        val aiArtist = remember(page.browseId, aiFlags) {
+            com.music.bitchord.data.aimusic.AiMusicFilter.isFlaggedChannel(page.browseId)
+        }
+        val badgeFont = MaterialTheme.typography.displayLarge.fontSize * 0.45f
+        val badgeInk = palette.onBackground
+        val nameText = remember(page.title, aiArtist) {
+            if (aiArtist) buildAnnotatedString {
+                append(page.title)
+                append("  ")
+                appendInlineContent("ai", "AI")
+            } else AnnotatedString(page.title)
+        }
+        val nameInline = remember(aiArtist, badgeFont, badgeInk) {
+            if (!aiArtist) emptyMap() else mapOf(
+                "ai" to InlineTextContent(
+                    Placeholder(
+                        width = badgeFont * 1.35f,
+                        height = badgeFont * 0.9f,
+                        placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
+                    ),
+                ) { com.music.bitchord.ui.components.AiBadge(badgeInk, badgeFont) },
+            )
+        }
         if (logoIn < 1f) Text(
-            text = page.title,
+            text = nameText,
+            inlineContent = nameInline,
             style = MaterialTheme.typography.displayLarge,
             color = palette.onBackground,
             textAlign = TextAlign.Center,

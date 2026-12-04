@@ -24,6 +24,11 @@ object HideAiMusic {
         apply(enabled)
     }
 
+    /** Puts the listener's own marks (artist page ⋯) in use. Marks work with the switch off too. */
+    fun applyMarks(channels: Set<String>) {
+        AiMusicFilter.setMarkedChannels(channels)
+    }
+
     @Synchronized
     fun apply(enabled: Boolean) {
         AiMusicFilter.enabled = enabled

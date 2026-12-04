@@ -51,6 +51,7 @@ object SpotifyQueryHashes {
     const val REMOVE_FROM_PLAYLIST = "removeFromPlaylist"
     const val PROFILE_ATTRIBUTES = "profileAttributes"
     const val ACCOUNT_ATTRIBUTES = "accountAttributes"
+    const val ARTIST_OVERVIEW = "queryArtistOverview"
 
     /**
      * The last hashes known to work, read from web player 1.3.12.512 on 2026-11-22. Dial uses
@@ -73,6 +74,16 @@ object SpotifyQueryHashes {
         PROFILE_ATTRIBUTES to "08ffb4730af3746e04a8301396f20875dbbce10c75243803091a9274eacc8ac0",
         // Read on 2026-11-23, a later web player build than the others.
         ACCOUNT_ATTRIBUTES to "be4ce359daee01463ddb8e77536220e108e3d28105e12199f244d7a5954e9d14",
+    )
+
+    /**
+     * Known hashes of operations that only some features ask for. They are not in [KNOWN], so a
+     * scan of the web player does not read on to find them until a feature asks (see
+     * [Finder.find]); each is only the fallback when the live hash cannot be read.
+     */
+    private val ASKED_ONLY: Map<String, String> = mapOf(
+        // From SpotAPI (Aran404), read on 2026-12-04: the artist page's query, which holds the AI Persona label.
+        ARTIST_OVERVIEW to "eafb1620d783ece118e72fbfede2b0064483e029d3c1aafafa1c2de0e25a89e7",
     )
 
     /** Where the found hashes are kept between launches. Set by each app at start-up; null keeps them in memory only. */
@@ -111,7 +122,7 @@ object SpotifyQueryHashes {
      * "PersistedQueryNotFound": the web player is then read again (at most once in ten minutes).
      */
     fun hash(operation: String, forceRefresh: Boolean = false): String =
-        finder.find(operation, forceRefresh) ?: KNOWN.getValue(operation)
+        finder.find(operation, forceRefresh) ?: KNOWN[operation] ?: ASKED_ONLY.getValue(operation)
 
     /** True when a Pathfinder answer says that the hash is not known (an old hash). */
     fun isStale(body: String?): Boolean = body?.contains("PersistedQueryNotFound", ignoreCase = true) == true

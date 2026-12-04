@@ -1,6 +1,7 @@
 package com.music.bitchord.data.spotify
 
 import com.music.bitchord.data.aimusic.AiMusicFilter
+import com.music.bitchord.data.aimusic.SpotifyAiPersona
 import com.music.bitchord.data.Http
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -327,7 +328,27 @@ object SpotifyLibrary {
             put("includeLocalConcertsField", false)
             put("includeAuthors", false)
         }
-        parseSearch(gql(SpotifyQueryHashes.SEARCH_DESKTOP, variables, authHeaders())).withoutAiMusic()
+        val found = parseSearch(gql(SpotifyQueryHashes.SEARCH_DESKTOP, variables, authHeaders()))
+        // "Hide AI music": ask Spotify about the artists of these hits (new ones only) before they are filtered.
+        if (AiMusicFilter.enabled) {
+            SpotifyAiPersona.scout(found.artists.map { it.id } + found.tracks.flatMap { it.artistIds })
+        }
+        found.withoutAiMusic()
+    }
+
+    /**
+     * Whether Spotify labels the artist [artistId] an AI Persona: the artist
+     * page's own query (`queryArtistOverview`), whose reputation trait holds
+     * `aiPersona`. Null when the answer holds no artist. A read-only query.
+     */
+    suspend fun artistPersona(artistId: String): SpotifyAiPersona.Level? = withContext(Dispatchers.IO) {
+        val variables = buildJsonObject {
+            put("uri", "spotify:artist:$artistId")
+            put("locale", "")
+            put("preReleaseV2", false)
+            put("includeMusicVideoPreviews", false)
+        }
+        SpotifyAiPersona.parse(gql(SpotifyQueryHashes.ARTIST_OVERVIEW, variables, authHeaders()))
     }
 
     /**

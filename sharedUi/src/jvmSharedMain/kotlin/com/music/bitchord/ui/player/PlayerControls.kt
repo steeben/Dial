@@ -1794,6 +1794,8 @@ internal fun ArtistCreditsMarquee(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     startDelayMillis: Long = 0L,
+    /** Drawn after the line, outside what scrolls, like the explicit tag after a title. */
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     val textMeasurer = rememberTextMeasurer()
@@ -1802,6 +1804,7 @@ internal fun ArtistCreditsMarquee(
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         if (!enabled) {
             CreditLine(segments = segments, style = style, color = color, onOpenArtist = onOpenArtist)
+            trailing?.invoke()
             return@Row
         }
         val marqueeFade = remember { MarqueeFadeState() }
@@ -1852,6 +1855,7 @@ internal fun ArtistCreditsMarquee(
                 }
             }
         }
+        trailing?.invoke()
     }
 }
 

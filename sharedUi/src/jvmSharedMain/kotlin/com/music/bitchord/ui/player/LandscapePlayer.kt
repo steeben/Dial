@@ -1,6 +1,9 @@
 package com.music.bitchord.ui.player
 
+import com.music.bitchord.data.aimusic.AiMusicFilter
+import com.music.bitchord.ui.components.AiBadgeAfterName
 import com.music.bitchord.ui.components.menuAnchor
+import com.music.bitchord.ui.components.rememberAiFlags
 import com.music.bitchord.sharedui.resources.*
 
 import androidx.compose.animation.Crossfade
@@ -75,6 +78,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import coil3.request.ImageRequest
@@ -836,6 +840,15 @@ internal fun LandscapeCredits(
                     // together reads as clutter, so the artist waits a beat.
                     startDelayMillis = if (titleOverflowing) MARQUEE_ARTIST_STAGGER_MS else 0L,
                     onOpenArtist = onOpenArtist,
+                    trailing = {
+                        // The AI badge, after the artist, when one is marked or listed.
+                        val aiFlags = rememberAiFlags()
+                        AiBadgeAfterName(
+                            show = remember(song, aiFlags) { AiMusicFilter.isFlagged(song) },
+                            color = playerInk(alpha = 1f),
+                            fontSize = 16.sp,
+                        )
+                    },
                 )
             }
         }

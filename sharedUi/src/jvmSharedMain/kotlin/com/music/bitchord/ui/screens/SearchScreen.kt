@@ -70,6 +70,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -1311,13 +1312,29 @@ private fun BrowseRow(item: BrowseItem, onClick: () -> Unit, onLongPress: (() ->
         )
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                text = item.title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = item.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                // The AI badge after an artist's name, when they are marked or listed as AI.
+                val aiFlags = com.music.bitchord.ui.components.rememberAiFlags()
+                com.music.bitchord.ui.components.AiBadgeAfterName(
+                    show = remember(item.browseId, item.type, aiFlags) {
+                        item.type == BrowseType.ARTIST &&
+                            (com.music.bitchord.data.aimusic.AiMusicFilter.isFlaggedChannel(item.browseId) ||
+                                com.music.bitchord.data.aimusic.AiMusicFilter.isFlaggedSpotifyArtist(
+                                    item.browseId.takeIf { it.startsWith("spotify:artist:") },
+                                ))
+                    },
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontSize = 16.sp,
+                )
+            }
             Text(
                 text = item.subtitle.ifBlank { item.type.name.lowercase(Locale.ROOT).replaceFirstChar { it.uppercase(Locale.ROOT) } },
                 style = MaterialTheme.typography.bodyMedium,

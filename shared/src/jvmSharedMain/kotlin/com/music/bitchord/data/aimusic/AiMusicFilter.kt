@@ -31,16 +31,25 @@ object AiMusicFilter {
         set(value) {
             if (field == value) return
             field = value
-            _changes.update { it + 1 }
+            announce()
         }
 
     private val _changes = MutableStateFlow(0)
+    private val _flags = MutableStateFlow(0)
 
     /**
      * Goes up each time what the filter takes out can have changed: switched on
-     * or off, or new lists put in use. Pages already read are read again on it.
+     * or off, new lists put in use, or an artist marked by hand. Pages already
+     * read are read again on it.
      */
     val changes: StateFlow<Int> = _changes.asStateFlow()
+
+    /**
+     * Goes up each time which artists carry the AI badge can have changed: on
+     * every change of [changes], and when Spotify's AI Persona list grows. Rows
+     * that draw the badge read it so that they draw it again.
+     */
+    val flags: StateFlow<Int> = _flags.asStateFlow()
 
     @Volatile
     private var youtubeChannels: Set<String> = emptySet()
@@ -48,27 +57,93 @@ object AiMusicFilter {
     @Volatile
     private var spotifyArtists: Set<String> = emptySet()
 
+    /** The YouTube Music channels the listener marked as AI by hand (artist page, ⋯). */
+    @Volatile
+    private var markedChannels: Set<String> = emptySet()
+
+    /** Spotify artists that Spotify itself labels "AI Persona" or "Likely AI Persona". */
+    @Volatile
+    private var personaArtists: Set<String> = emptySet()
+
     /** Puts the lists in use: YouTube Music channel ids (`UC…`) and Spotify artist ids. */
     fun setLists(youtube: Set<String>, spotify: Set<String>) {
         if (youtube == youtubeChannels && spotify == spotifyArtists) return
         youtubeChannels = youtube
         spotifyArtists = spotify
+        announce()
+    }
+
+    /** Puts the listener's own marks in use: YouTube Music channel ids. Read at launch and after each change. */
+    fun setMarkedChannels(channels: Set<String>) {
+        if (channels == markedChannels) return
+        markedChannels = channels
+        // With the switch off a mark takes nothing out, so no page has to be read again.
+        if (enabled) announce() else _flags.update { it + 1 }
+    }
+
+    /** The channels marked as AI by hand. */
+    val marked: Set<String> get() = markedChannels
+
+    /**
+     * Puts the Spotify artists with an AI Persona label in use. A new label
+     * never takes anything out of a page already read (Spotify answers are
+     * checked for it before they are filtered), so only the badges are told.
+     */
+    fun setPersonas(artists: Set<String>) {
+        if (artists == personaArtists) return
+        personaArtists = artists
+        _flags.update { it + 1 }
+    }
+
+    /** Spotify artists that carry an AI Persona label, as far as they have been looked up. */
+    val personas: Set<String> get() = personaArtists
+
+    private fun announce() {
         _changes.update { it + 1 }
+        _flags.update { it + 1 }
     }
 
     /** How many YouTube Music channels and Spotify artists the lists in use hold. */
     val listSizes: Pair<Int, Int> get() = youtubeChannels.size to spotifyArtists.size
 
-    /** On, and with a list to test against. */
-    val active: Boolean get() = enabled && (youtubeChannels.isNotEmpty() || spotifyArtists.isNotEmpty())
+    /** On, and with a list, a mark or an AI Persona to test against. */
+    val active: Boolean
+        get() = enabled && (
+            youtubeChannels.isNotEmpty() || spotifyArtists.isNotEmpty() ||
+                markedChannels.isNotEmpty() || personaArtists.isNotEmpty()
+            )
 
-    /** Whether [channelId] is the YouTube Music channel of a listed AI act. */
-    fun isAiChannel(channelId: String?): Boolean =
-        active && channelId != null && channelId in youtubeChannels
+    /**
+     * Whether [channelId] carries the AI badge: marked by hand (always), or on
+     * a list while "Hide AI music" is on. Not tied to the switch for a mark,
+     * because the listener put it there.
+     */
+    fun isFlaggedChannel(channelId: String?): Boolean =
+        channelId != null && (channelId in markedChannels || (enabled && channelId in youtubeChannels))
 
-    /** Whether [artistId] (bare, or a `spotify:artist:` uri) is a listed AI act on Spotify. */
-    fun isAiSpotifyArtist(artistId: String?): Boolean =
-        active && artistId != null && artistId.removePrefix(SPOTIFY_ARTIST_URI) in spotifyArtists
+    /** Whether the Spotify artist [artistId] (bare, or a uri) carries the badge: listed or AI Persona, with the switch on. */
+    fun isFlaggedSpotifyArtist(artistId: String?): Boolean {
+        if (!enabled || artistId == null) return false
+        val id = artistId.removePrefix(SPOTIFY_ARTIST_URI)
+        return id in spotifyArtists || id in personaArtists
+    }
+
+    /** Whether any credited artist of [song] carries the badge. A device file never does. */
+    fun isFlagged(song: Song): Boolean {
+        if (song.localUri != null) return false
+        return isFlaggedChannel(song.artistId) || song.artists.any { isFlaggedChannel(it.browseId) }
+    }
+
+    /** Whether this card is a flagged act's page, or a song or release credited to one. */
+    fun isFlagged(item: ShelfItem): Boolean =
+        isFlaggedChannel(item.browseId) || item.artistIds.any(::isFlaggedChannel) ||
+            isFlaggedSpotifyArtist(item.browseId?.takeIf { it.startsWith(SPOTIFY_ARTIST_URI) })
+
+    /** Whether [channelId] is the YouTube Music channel of an AI act to take out: flagged, with the switch on. */
+    fun isAiChannel(channelId: String?): Boolean = enabled && isFlaggedChannel(channelId)
+
+    /** Whether [artistId] (bare, or a `spotify:artist:` uri) is an AI act on Spotify to take out. */
+    fun isAiSpotifyArtist(artistId: String?): Boolean = isFlaggedSpotifyArtist(artistId)
 
     /** Whether any of [artistIds] is a listed AI act on Spotify. */
     fun anyAiSpotifyArtist(artistIds: List<String>): Boolean =

@@ -562,6 +562,13 @@ object AppSettings {
      */
     val hideAiMusic = MutableStateFlow(false)
 
+    /**
+     * YouTube Music channels the listener marked as AI by hand (artist page,
+     * ⋯). They carry the AI badge always, and are left out like a listed act
+     * while "Hide AI music" is on.
+     */
+    val aiMarkedChannels = MutableStateFlow<Set<String>>(emptySet())
+
     /** Preferred UI refresh rate while [highPerformanceMode] is enabled. */
     val performanceRefreshRate = MutableStateFlow(DEFAULT_PERFORMANCE_REFRESH_RATE)
 
@@ -1185,6 +1192,8 @@ object AppSettings {
         reduceAnimation.value = prefs.getBoolean(KEY_REDUCE_ANIMATION, false)
         highPerformanceMode.value = prefs.getBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
         disableHaptics.value = prefs.getBoolean(KEY_DISABLE_HAPTICS, false)
+        aiMarkedChannels.value = prefs.getStringSet(KEY_AI_MARKED_CHANNELS, null)?.toSet().orEmpty()
+        com.music.bitchord.data.aimusic.HideAiMusic.applyMarks(aiMarkedChannels.value)
         val hideAi = prefs.getBoolean(KEY_HIDE_AI_MUSIC, false)
         // An import that changes it: put the filter in step. At launch init does that.
         if (hideAi != hideAiMusic.value) {
@@ -1757,6 +1766,15 @@ object AppSettings {
         hideAiMusic.value = value
         com.music.bitchord.data.aimusic.HideAiMusic.apply(value)
         prefs.edit().putBoolean(KEY_HIDE_AI_MUSIC, value).apply()
+    }
+
+    /** Marks the YouTube Music artist [channelId] as AI (or takes the mark off). */
+    fun setAiMarked(channelId: String, marked: Boolean) {
+        val next = if (marked) aiMarkedChannels.value + channelId else aiMarkedChannels.value - channelId
+        if (next == aiMarkedChannels.value) return
+        aiMarkedChannels.value = next
+        com.music.bitchord.data.aimusic.HideAiMusic.applyMarks(next)
+        prefs.edit().putStringSet(KEY_AI_MARKED_CHANNELS, next).apply()
     }
 
     fun setDisableHaptics(value: Boolean) {
@@ -2644,6 +2662,7 @@ object AppSettings {
     private const val KEY_HIGH_PERFORMANCE_MODE = "high_performance_mode"
     private const val KEY_DISABLE_HAPTICS = "disable_haptics"
     private const val KEY_HIDE_AI_MUSIC = "hide_ai_music"
+    private const val KEY_AI_MARKED_CHANNELS = "ai_marked_channels"
     private const val KEY_PERFORMANCE_REFRESH_RATE = "performance_refresh_rate"
     private const val KEY_PERFORMANCE_MODE = "performance_mode"
     private const val KEY_PERFORMANCE_MODE_SAVED = "performance_mode_saved"

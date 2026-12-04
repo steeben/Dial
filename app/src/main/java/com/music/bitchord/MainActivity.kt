@@ -92,6 +92,7 @@ import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Sort
+import androidx.compose.material.icons.rounded.SmartToy
 import androidx.compose.material.icons.rounded.Upgrade
 import androidx.compose.material.icons.rounded.HideImage
 import androidx.compose.material.icons.rounded.Sync
@@ -8284,6 +8285,7 @@ private fun BitChordApp(
 
         run {
             BackHandler(enabled = artistMenuOpen) { artistMenuOpen = false }
+            val aiMarkedChannels by AppSettings.aiMarkedChannels.collectAsStateWithLifecycle()
             val artistPage = detail?.takeIf { it.type == BrowseType.ARTIST && com.music.bitchord.ui.components.ArtistChrome.menuOffered(it.browseId) }
             val artist = artistPage?.takeIf { it.browseId.startsWith("UC") }
             // The radio pin plays a radio off the artist's top song, the same one
@@ -8349,6 +8351,13 @@ private fun BitChordApp(
                             putExtra(Intent.EXTRA_TEXT, "https://music.youtube.com/channel/${page.browseId}")
                         }
                         context.startActivity(Intent.createChooser(sendIntent, page.title))
+                    }
+                },
+                markedAi = artist?.let { page -> page.browseId in aiMarkedChannels },
+                onToggleAiMark = artist?.let { page ->
+                    {
+                        artistMenuOpen = false
+                        AppSettings.setAiMarked(page.browseId, page.browseId !in aiMarkedChannels)
                     }
                 },
                 onDismiss = { artistMenuOpen = false },
@@ -8940,6 +8949,9 @@ private fun FrostedArtistMenu(
     /** Whether the page shows only what is on this device; null leaves the row off. */
     localOnly: Boolean? = null,
     onToggleLocal: (() -> Unit)? = null,
+    /** Whether the listener marked this artist as AI by hand; null leaves the row off. */
+    markedAi: Boolean? = null,
+    onToggleAiMark: (() -> Unit)? = null,
 ) {
     val shape = MaterialTheme.shapes.extraLarge
     PopupLayer(
@@ -8971,6 +8983,13 @@ private fun FrostedArtistMenu(
                         Icons.Rounded.PhoneAndroid,
                         stringResource(if (localOnly) R.string.artist_show_all_files else R.string.artist_local_files_only),
                         onToggleLocal,
+                    )
+                }
+                if (markedAi != null && onToggleAiMark != null) {
+                    ArtistMenuRow(
+                        Icons.Rounded.SmartToy,
+                        stringResource(if (markedAi) R.string.unmark_artist_as_ai else R.string.mark_artist_as_ai),
+                        onToggleAiMark,
                     )
                 }
             }

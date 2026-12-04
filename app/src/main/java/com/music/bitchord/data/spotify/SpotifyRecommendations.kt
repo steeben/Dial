@@ -195,7 +195,10 @@ object SpotifyRecommendations {
                 .ifEmpty { inspiredBy(seed, limit, headers) }
                 .filterNot { it.id == seed }
             // "Hide AI music": a pick by a listed AI act is not looked for on YouTube Music at all.
-            named(picks, headers).filterNot { AiMusicFilter.anyAiSpotifyArtist(it.artistIds) }
+            val candidates = named(picks, headers)
+            // Spotify's own AI Persona label, for the artists of these picks (new ones only).
+            com.music.bitchord.data.aimusic.SpotifyAiPersona.scout(candidates.flatMap { it.artistIds })
+            candidates.filterNot { AiMusicFilter.anyAiSpotifyArtist(it.artistIds) }
                 .also { Log.d(TAG, "${it.size} Spotify picks after '$title'") }
         }
     }

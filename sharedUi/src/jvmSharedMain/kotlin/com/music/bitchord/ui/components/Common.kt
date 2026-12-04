@@ -87,6 +87,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.ROW_ART_PX
+import com.music.bitchord.data.aimusic.AiMusicFilter
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.isMatchPending
 import com.music.bitchord.data.model.isMatchMissing
@@ -674,6 +675,15 @@ private fun SongRowContent(
                     color = subtitleColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    // Room is kept for the AI badge when the line is long.
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                // The AI badge, after the artist, when one is marked or listed.
+                val aiFlags = rememberAiFlags()
+                AiBadgeAfterName(
+                    show = remember(song, aiFlags) { AiMusicFilter.isFlagged(song) },
+                    color = subtitleColor,
+                    fontSize = 14.sp,
                 )
             }
         }

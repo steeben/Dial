@@ -45,6 +45,58 @@ class AiMusicFilterTest {
     fun tearDown() {
         AiMusicFilter.enabled = false
         AiMusicFilter.setLists(emptySet(), emptySet())
+        AiMusicFilter.setMarkedChannels(emptySet())
+        AiMusicFilter.setPersonas(emptySet())
+    }
+
+    @Test
+    fun anArtistMarkedByHandIsFilteredAndBadged() {
+        val mine = "UCmarkedmarkedmarkedmark"
+        assertFalse(AiMusicFilter.isAi(song("a", artistId = mine)))
+        AiMusicFilter.setMarkedChannels(setOf(mine))
+        assertTrue(AiMusicFilter.isAi(song("a", artistId = mine)))
+        assertTrue(AiMusicFilter.isFlagged(song("a", artistId = mine)))
+        assertTrue(AiMusicFilter.isFlagged(card("Mine", browseId = mine)))
+        assertEquals(1, AiMusicFilter.items(listOf(card("Mine", browseId = mine), card("Other", browseId = human))).size)
+    }
+
+    @Test
+    fun aMarkKeepsItsBadgeWithTheSwitchOffButHidesNothing() {
+        val mine = "UCmarkedmarkedmarkedmark"
+        AiMusicFilter.setMarkedChannels(setOf(mine))
+        AiMusicFilter.enabled = false
+        AiMusicFilter.setLists(emptySet(), emptySet())
+        assertFalse(AiMusicFilter.isAi(song("a", artistId = mine)))
+        assertTrue(AiMusicFilter.isFlagged(song("a", artistId = mine)))
+        // A list act has no badge while the lists are out of use.
+        assertFalse(AiMusicFilter.isFlagged(song("b", artistId = ai)))
+    }
+
+    @Test
+    fun theBadgeNeverMarksADeviceFile() {
+        assertFalse(AiMusicFilter.isFlagged(song("a", artistId = ai, local = true)))
+        assertTrue(AiMusicFilter.isFlagged(song("a", artistId = ai)))
+    }
+
+    @Test
+    fun aSpotifyAiPersonaIsFilteredLikeAListedArtist() {
+        val persona = "1111111111111111111111"
+        assertFalse(AiMusicFilter.isAiSpotifyArtist(persona))
+        AiMusicFilter.setPersonas(setOf(persona))
+        assertTrue(AiMusicFilter.isAiSpotifyArtist(persona))
+        assertTrue(AiMusicFilter.isAiSpotifyArtist("spotify:artist:$persona"))
+        assertTrue(AiMusicFilter.isFlaggedSpotifyArtist(persona))
+    }
+
+    @Test
+    fun aNewPersonaMovesTheBadgesButDoesNotReloadPages() {
+        val changes = AiMusicFilter.changes.value
+        val flags = AiMusicFilter.flags.value
+        AiMusicFilter.setPersonas(setOf("1111111111111111111111"))
+        assertEquals(changes, AiMusicFilter.changes.value)
+        assertEquals(flags + 1, AiMusicFilter.flags.value)
+        AiMusicFilter.setMarkedChannels(setOf("UCmarkedmarkedmarkedmark"))
+        assertEquals(changes + 1, AiMusicFilter.changes.value)
     }
 
     @Test
